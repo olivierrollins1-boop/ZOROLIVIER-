@@ -22,76 +22,78 @@ jobs:
           unzip Godot_v4.3-stable_export_templates.tpz
           mv templates/* ~/.local/share/godot/export_templates/4.3.stable/
 
-      - name: Créer le preset Android
+      - name: Importer le projet et générer le preset
         run: |
-          mkdir -p build
-          echo '[preset.0]' > export_presets.cfg
-          echo 'name="Android"' >> export_presets.cfg
-          echo 'platform="Android"' >> export_presets.cfg
-          echo 'runnable=true' >> export_presets.cfg
-          echo 'advanced_options=false' >> export_presets.cfg
-          echo 'dedicated_server=false' >> export_presets.cfg
-          echo 'custom_features=""' >> export_presets.cfg
-          echo 'export_filter="all_resources"' >> export_presets.cfg
-          echo 'include_filter=""' >> export_presets.cfg
-          echo 'exclude_filter=""' >> export_presets.cfg
-          echo 'export_path="build/ZOROLIVIER.apk"' >> export_presets.cfg
-          echo 'patches=[]' >> export_presets.cfg
-          echo 'encryption_include_filters=""' >> export_presets.cfg
-          echo 'encryption_exclude_filters=""' >> export_presets.cfg
-          echo 'encrypt_pck=false' >> export_presets.cfg
-          echo 'encrypt_directory=false' >> export_presets.cfg
-          echo 'script_export_mode=2' >> export_presets.cfg
-          echo '' >> export_presets.cfg
-          echo '[preset.0.options]' >> export_presets.cfg
-          echo 'custom_template/debug=""' >> export_presets.cfg
-          echo 'custom_template/release=""' >> export_presets.cfg
-          echo 'gradle_build/use_gradle_build=false' >> export_presets.cfg
-          echo 'gradle_build/gradle_build_directory=""' >> export_presets.cfg
-          echo 'gradle_build/android_source_template=""' >> export_presets.cfg
-          echo 'gradle_build/export_format=0' >> export_presets.cfg
-          echo 'architectures/armeabi-v7a=false' >> export_presets.cfg
-          echo 'architectures/arm64-v8a=true' >> export_presets.cfg
-          echo 'architectures/x86=false' >> export_presets.cfg
-          echo 'architectures/x86_64=false' >> export_presets.cfg
-          echo 'keystore/debug=""' >> export_presets.cfg
-          echo 'keystore/debug_user=""' >> export_presets.cfg
-          echo 'keystore/debug_password=""' >> export_presets.cfg
-          echo 'keystore/release=""' >> export_presets.cfg
-          echo 'keystore/release_user=""' >> export_presets.cfg
-          echo 'keystore/release_password=""' >> export_presets.cfg
-          echo 'version/code=1' >> export_presets.cfg
-          echo 'version/name="1.0"' >> export_presets.cfg
-          echo 'package/unique_name="com.zorolivier.game"' >> export_presets.cfg
-          echo 'package/name="ZOROLIVIER"' >> export_presets.cfg
-          echo 'package/signed=true' >> export_presets.cfg
-          echo 'package/app_category=2' >> export_presets.cfg
-          echo 'package/retain_data_on_uninstall=false' >> export_presets.cfg
-          echo 'package/exclude_from_recents=false' >> export_presets.cfg
-          echo 'package/show_in_android_tv=false' >> export_presets.cfg
-          echo 'package/show_in_app_library=true' >> export_presets.cfg
-          echo 'package/show_as_launcher_app=false' >> export_presets.cfg
-          echo 'launcher_icons/main_192x192=""' >> export_presets.cfg
-          echo 'launcher_icons/adaptive_foreground_432x432=""' >> export_presets.cfg
-          echo 'launcher_icons/adaptive_background_432x432=""' >> export_presets.cfg
-          echo 'launcher_icons/adaptive_monochrome_432x432=""' >> export_presets.cfg
-          echo 'graphics/opengl_debug=false' >> export_presets.cfg
-          echo 'xr_features/xr_mode=0' >> export_presets.cfg
-          echo 'screen/immersive_mode=true' >> export_presets.cfg
-          echo 'screen/support_small=true' >> export_presets.cfg
-          echo 'screen/support_normal=true' >> export_presets.cfg
-          echo 'screen/support_large=true' >> export_presets.cfg
-          echo 'screen/support_xlarge=true' >> export_presets.cfg
-          echo 'user_data_backup/allow=false' >> export_presets.cfg
-          echo 'command_line/extra_args=""' >> export_presets.cfg
-          echo 'apk_expansion/enable=false' >> export_presets.cfg
-          echo 'apk_expansion/SALT=""' >> export_presets.cfg
-          echo 'apk_expansion/public_key=""' >> export_presets.cfg
-          echo 'permissions/custom_permissions=PackedStringArray()' >> export_presets.cfg
-          echo 'permissions/internet=false' >> export_presets.cfg
+          # Importation initiale
+          ./godot --headless --editor --quit
+          
+          # Création du preset via l'éditeur (plus fiable)
+          cat << 'INNER_EOF' > export_presets.cfg
+          [preset.0]
+          name="Android"
+          platform="Android"
+          runnable=true
+          advanced_options=false
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="ZOROLIVIER.apk"
+          patches=[]
+          encryption_include_filters=""
+          encryption_exclude_filters=""
+          encrypt_pck=false
+          encrypt_directory=false
+          script_export_mode=2
 
-      - name: Importer le projet
-        run: ./godot --headless --editor --quit
+          [preset.0.options]
+          custom_template/debug=""
+          custom_template/release=""
+          gradle_build/use_gradle_build=false
+          gradle_build/gradle_build_directory=""
+          gradle_build/android_source_template=""
+          gradle_build/export_format=0
+          architectures/armeabi-v7a=false
+          architectures/arm64-v8a=true
+          architectures/x86=false
+          architectures/x86_64=false
+          keystore/debug=""
+          keystore/debug_user=""
+          keystore/debug_password=""
+          keystore/release=""
+          keystore/release_user=""
+          keystore/release_password=""
+          version/code=1
+          version/name="1.0"
+          package/unique_name="com.zorolivier.game"
+          package/name="ZOROLIVIER"
+          package/signed=true
+          package/app_category=2
+          package/retain_data_on_uninstall=false
+          package/exclude_from_recents=false
+          package/show_in_android_tv=false
+          package/show_in_app_library=true
+          package/show_as_launcher_app=false
+          launcher_icons/main_192x192=""
+          launcher_icons/adaptive_foreground_432x432=""
+          launcher_icons/adaptive_background_432x432=""
+          launcher_icons/adaptive_monochrome_432x432=""
+          graphics/opengl_debug=false
+          xr_features/xr_mode=0
+          screen/immersive_mode=true
+          screen/support_small=true
+          screen/support_normal=true
+          screen/support_large=true
+          screen/support_xlarge=true
+          user_data_backup/allow=false
+          command_line/extra_args=""
+          apk_expansion/enable=false
+          apk_expansion/SALT=""
+          apk_expansion/public_key=""
+          permissions/custom_permissions=PackedStringArray()
+          permissions/internet=false
+          INNER_EOF
 
       - name: Exporter l'APK
         run: ./godot --headless --export-release "Android" ZOROLIVIER.apk
@@ -100,4 +102,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ZOROLIVIER-APK
-          path: build/ZOROLIVIER.apk
+          path: ZOROLIVIER.apk
