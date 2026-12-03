@@ -13,14 +13,7 @@ jobs:
       - name: Godot Export
         uses: godotengine/godot-export@master
         with:
-          # Version de Godot
           godot_version: "4.3"
-          
-          # Nom du preset (doit correspondre à ton export_presets.cfg)
           export_preset: "Android"
-          
-          # Chemin de sortie
           export_path: "ZOROLIVIER.apk"
-          
-          # Mode debug (pratique pour tester)
           export_debug: true
