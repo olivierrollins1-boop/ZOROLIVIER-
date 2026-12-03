@@ -18,4 +18,4 @@ jobs:
           relative_project_path: ./
           archive_output: true
           export_debug: true
-          export_preset_name: "Android"
+          presets_to_export: "Android"
