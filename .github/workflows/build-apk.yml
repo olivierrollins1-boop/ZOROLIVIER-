@@ -24,6 +24,7 @@ jobs:
 
       - name: Créer le preset Android
         run: |
+          mkdir -p build
           echo '[preset.0]' > export_presets.cfg
           echo 'name="Android"' >> export_presets.cfg
           echo 'platform="Android"' >> export_presets.cfg
@@ -88,6 +89,9 @@ jobs:
           echo 'apk_expansion/public_key=""' >> export_presets.cfg
           echo 'permissions/custom_permissions=PackedStringArray()' >> export_presets.cfg
           echo 'permissions/internet=false' >> export_presets.cfg
+
+      - name: Importer le projet
+        run: ./godot --headless --editor --quit
 
       - name: Exporter l'APK
         run: ./godot --headless --export-release "Android" build/ZOROLIVIER.apk
