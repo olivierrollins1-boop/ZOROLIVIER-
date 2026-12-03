@@ -1,2 +1,7 @@
 storage/
 .config/
+storage/
+.bash_history
+.gitconfig
+.ssh/
+olarme/
