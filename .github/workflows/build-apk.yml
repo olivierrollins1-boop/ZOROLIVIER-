@@ -10,38 +10,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Télécharger Godot et les templates
-        run: |
-          wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
-          unzip Godot_v4.3-stable_linux.x86_64.zip
-          mv Godot_v4.3-stable_linux.x86_64 godot
-          chmod +x godot
-          
-          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
-          wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
-          unzip Godot_v4.3-stable_export_templates.tpz
-          mv templates/* ~/.local/share/godot/export_templates/4.3.stable/
-
-      - name: Importer le projet
-        run: ./godot --headless --editor --quit
-
-      - name: Créer le preset Android VIA Godot
-        run: |
-          # On supprime l'ancien fichier s'il existe
-          rm -f export_presets.cfg
-          
-          # On demande à Godot de créer le preset tout seul
-          ./godot --headless --export-release "Android" ZOROLIVIER.apk || true
-          
-          # On vérifie si le fichier a été créé
-          echo "Contenu du preset généré par Godot :"
-          cat export_presets.cfg || echo "Le fichier n'a pas été créé."
-
-      - name: Exporter l'APK
-        run: ./godot --headless --export-release "Android" ZOROLIVIER.apk
-
-      - name: Upload de l'APK
-        uses: actions/upload-artifact@v4
+      - name: Godot Export
+        uses: godotengine/godot-export@master
         with:
-          name: ZOROLIVIER-APK
-          path: ZOROLIVIER.apk
+          # Version de Godot
+          godot_version: "4.3"
+          
+          # Nom du preset (doit correspondre à ton export_presets.cfg)
+          export_preset: "Android"
+          
+          # Chemin de sortie
+          export_path: "ZOROLIVIER.apk"
+          
+          # Mode debug (pratique pour tester)
+          export_debug: true
