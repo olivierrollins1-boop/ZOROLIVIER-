@@ -13,14 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup
-        run: |
-          mkdir -v -p ~/.local/share/godot/templates
-          mv /root/.local/share/godot/templates/4.3.stable ~/.local/share/godot/templates/
-          mkdir -v -p build
-
       - name: Export
         run: |
+          mkdir -p build
           godot --headless --export-release "Android" build/ZOROLIVIER.apk
           
       - name: Upload
