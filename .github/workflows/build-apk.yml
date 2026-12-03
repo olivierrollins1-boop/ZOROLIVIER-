@@ -7,13 +7,24 @@ on:
 jobs:
   export:
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    
     steps:
       - uses: actions/checkout@v4
 
-      - name: Godot Export
-        uses: godotengine/godot-export@master
+      - name: Setup
+        run: |
+          mkdir -v -p ~/.local/share/godot/templates
+          mv /root/.local/share/godot/templates/4.3.stable ~/.local/share/godot/templates/
+          mkdir -v -p build
+
+      - name: Export
+        run: |
+          godot --headless --export-release "Android" build/ZOROLIVIER.apk
+          
+      - name: Upload
+        uses: actions/upload-artifact@v4
         with:
-          godot_version: "4.3"
-          export_preset: "Android"
-          export_path: "ZOROLIVIER.apk"
-          export_debug: true
+          name: ZOROLIVIER-APK
+          path: build/ZOROLIVIER.apk
